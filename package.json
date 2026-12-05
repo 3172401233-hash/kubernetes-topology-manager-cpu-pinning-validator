@@ -1,0 +1,17 @@
+{
+  "name": "kubernetes-topology-manager-cpu-pinning-validator",
+  "version": "1.0.0",
+  "description": "Offline validator for Topology Manager admission, exclusive CPU pinning and device NUMA alignment. Never connects to kubelet.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "topo-validate": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/cli.js"
+  },
+  "license": "MIT"
+}

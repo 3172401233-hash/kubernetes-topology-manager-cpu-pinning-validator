@@ -1,0 +1,52 @@
+{
+  "policy": "single-numa-node",
+  "topology": {
+    "numaNodes": [
+      { "id": 0, "cpus": "0-3" },
+      { "id": 1, "cpus": "4-7" }
+    ]
+  },
+  "cpuManagerState": {
+    "policyName": "static",
+    "defaultCpuSet": "",
+    "assignments": {}
+  },
+  "deviceManagerState": {
+    "devices": [
+      {
+        "resourceName": "nvidia.com/gpu",
+        "instances": [
+          { "id": "gpu0", "healthy": true, "numaNode": 0 },
+          { "id": "gpu1", "healthy": true, "numaNode": 0 },
+          { "id": "gpu2", "healthy": true, "numaNode": 1 },
+          { "id": "gpu3", "healthy": true, "numaNode": 1 }
+        ]
+      }
+    ],
+    "allocations": {}
+  },
+  "pod": {
+    "uid": "healthy-pod-uid",
+    "name": "aligned-worker",
+    "namespace": "gpu-workloads",
+    "containers": [
+      {
+        "name": "worker",
+        "containerId": "c1",
+        "resources": {
+          "requests": {
+            "cpu": "2",
+            "memory": "4Gi",
+            "nvidia.com/gpu": 2
+          },
+          "limits": {
+            "cpu": "2",
+            "memory": "4Gi",
+            "nvidia.com/gpu": 2
+          }
+        }
+      }
+    ]
+  },
+  "events": []
+}

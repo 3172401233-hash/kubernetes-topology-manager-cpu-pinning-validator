@@ -1,0 +1,61 @@
+{
+  "policy": "best-effort",
+  "topology": {
+    "numaNodes": [
+      { "id": 0, "cpus": "0-3" },
+      { "id": 1, "cpus": "4-7" }
+    ]
+  },
+  "cpuManagerState": {
+    "policyName": "static",
+    "defaultCpuSet": "",
+    "assignments": {
+      "c1": "2-5"
+    }
+  },
+  "deviceManagerState": {
+    "devices": [
+      {
+        "resourceName": "nvidia.com/gpu",
+        "instances": [
+          { "id": "gpu0", "healthy": true, "numaNode": 0 },
+          { "id": "gpu1", "healthy": true, "numaNode": 0 },
+          { "id": "gpu2", "healthy": true, "numaNode": 1 },
+          { "id": "gpu3", "healthy": true, "numaNode": 1 }
+        ]
+      }
+    ],
+    "allocations": {
+      "c1": {
+        "nvidia.com/gpu": ["gpu1", "gpu3"]
+      }
+    }
+  },
+  "pod": {
+    "uid": "broken-pod-uid",
+    "name": "oversubscribed-worker",
+    "namespace": "gpu-workloads",
+    "containers": [
+      {
+        "name": "worker",
+        "containerId": "c1",
+        "resources": {
+          "requests": {
+            "cpu": "4",
+            "memory": "8Gi",
+            "nvidia.com/gpu": 2
+          },
+          "limits": {
+            "cpu": "4",
+            "memory": "8Gi",
+            "nvidia.com/gpu": 2
+          }
+        }
+      }
+    ]
+  },
+  "events": [
+    { "type": "ContainerStarted", "containerId": "c1", "at": "2026-12-05T10:00:00Z" },
+    { "type": "KubeletRestarted", "containerId": "c1", "at": "2026-12-05T11:30:00Z" }
+  ]
+}
